@@ -4,12 +4,16 @@ import base64
 from io import BytesIO
 import qrcode
 import paramiko
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ================= НАСТРОЙКИ =================
-MIKROTIK_IP = "192.168.88.1"
+MIKROTIK_IP = os.getenv('MIKROTIK_IP')
 MIKROTIK_PORT = 22
-MIKROTIK_USER = "admin"
-MIKROTIK_PASSWORD = "your_mikrotik_password"  # Или используйте key_filename="/path/to/id_rsa"
+MIKROTIK_USER = os.getenv('MIKROTIK_USER')
+MIKROTIK_PASSWORD = os.getenv('MIKROTIK_PASSWORD')  # Или используйте key_filename="/path/to/id_rsa"
 
 # Имена Wi-Fi сетей (SSID)
 SSID_2G = "MikroTik_2.4G"
@@ -37,7 +41,7 @@ def update_mikrotik_passwords(pass_2g, pass_5g):
     
     print(f"Подключение к MikroTik {MIKROTIK_IP}...")
     ssh.connect(
-        hostname=MIKROTIK_IP,
+        hostname=MIKROTIK_IP, # type: ignore
         port=MIKROTIK_PORT,
         username=MIKROTIK_USER,
         password=MIKROTIK_PASSWORD,
@@ -63,7 +67,7 @@ def generate_qr_base64(ssid, password):
     
     qr = qrcode.QRCode(
         version=1,
-        error_correction=qrcode.constants.ERROR_CORRECT_M,
+        error_correction=qrcode.ERROR_CORRECT_M,
         box_size=10,
         border=2,
     )
@@ -73,7 +77,7 @@ def generate_qr_base64(ssid, password):
     img = qr.make_image(fill_color="black", back_color="white")
     
     buffered = BytesIO()
-    img.save(buffered, format="PNG")
+    img.save(buffered, format="PNG") # type: ignore
     img_str = base64.b64encode(buffered.getvalue()).decode("utf-8")
     return f"data:image/png;base64,{img_str}"
 
@@ -192,7 +196,7 @@ if __name__ == "__main__":
     # new_pass_5g = generate_password() if PROFILE_2G_NAME != PROFILE_5G_NAME else new_pass_2g
 
     try:
-        # update_mikrotik_passwords(new_pass_2g, new_pass_5g)
+        update_mikrotik_passwords(new_pass_2g, new_pass_5g)
         
         qr_2g = generate_qr_base64(SSID_2G, new_pass_2g)
         qr_5g = generate_qr_base64(SSID_5G, new_pass_5g)

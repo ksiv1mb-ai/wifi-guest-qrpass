@@ -39,6 +39,7 @@ def hidden(html: str, name: str) -> str:
 
 
 def login(admin_password: str) -> requests.Session:
+    
     s = requests.Session()
     page = s.get(f"{BASE}/cgi-bin/luci/").text
     salt, token = hidden(page, "salt"), hidden(page, "token")
@@ -135,7 +136,7 @@ def generate_qr_base64(ssid, password):
     
     qr = qrcode.QRCode(
         version=1,
-        error_correction=qrcode.constants.ERROR_CORRECT_M,
+        error_correction=qrcode.ERROR_CORRECT_M,
         box_size=10,
         border=2,
     )
@@ -145,10 +146,9 @@ def generate_qr_base64(ssid, password):
     img = qr.make_image(fill_color="black", back_color="white")
     
     buffered = BytesIO()
-    img.save(buffered, format="PNG")
+    img.save(buffered, format="PNG") # pyright: ignore
     img_str = base64.b64encode(buffered.getvalue()).decode("utf-8")
     return f"data:image/png;base64,{img_str}"
-
 
 def update_html_page(qr_2g_b64, qr_5g_b64, ssid_2g, ssid_5g):
     """Запись готовой HTML-страницы со встроенными картинками."""
@@ -265,13 +265,14 @@ if __name__ == "__main__":
     key24 = key5 = generate_password()
 
     try:
-        s = login(admin_pw)
-        set_guest_wifi(s, ssid24, key24, ssid5, key5)
-        
-        qr_2g = generate_qr_base64(ssid24, key24)
-        qr_5g = generate_qr_base64(ssid5, key5)
+        if admin_pw != None:
+            s = login(admin_pw)
+            set_guest_wifi(s, ssid24, key24, ssid5, key5)
+            
+            qr_2g = generate_qr_base64(ssid24, key24)
+            qr_5g = generate_qr_base64(ssid5, key5)
 
-        update_html_page(qr_2g, qr_5g, ssid24, ssid5)
+            update_html_page(qr_2g, qr_5g, ssid24, ssid5)
     
     except Exception as e:
         print(f"Ошибка при исполнении: {e}")
