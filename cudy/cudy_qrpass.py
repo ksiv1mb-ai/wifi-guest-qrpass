@@ -94,6 +94,7 @@ def restart_services(s, token):
     return r
 
 def set_guest_wifi(s, ssid24, key24, ssid5, key5):
+    print(time.strftime("%d-%mS-%Y %H:%M:%S"))
     for k in (key24, key5):
         if not 8 <= len(k) <= 63:
             raise ValueError("Пароль WPA должен быть от 8 до 63 символов")
