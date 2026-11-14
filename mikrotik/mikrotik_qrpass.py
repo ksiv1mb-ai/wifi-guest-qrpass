@@ -39,7 +39,7 @@ def update_mikrotik_passwords(pass_2g, pass_5g):
     """Подключение к MikroTik по SSH и обновление wpa2-pre-shared-key."""
     ssh = paramiko.SSHClient()
     ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    print(time.strftime("%d-%m-%Y %I:%M:%S %p"))
+    print(time.strftime("%d-%m-%Y %H:%M:%S"))
     print(f"Подключение к MikroTik {MIKROTIK_IP}...")
     ssh.connect(
         hostname=MIKROTIK_IP, # type: ignore
