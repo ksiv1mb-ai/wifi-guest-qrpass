@@ -38,7 +38,6 @@ Generates secure random passwords, pushes them to the router, and produces a kio
 │   └── .env                  # Credentials (MIKROTIK_IP, MIKROTIK_USER, MIKROTIK_PASSWORD)
 ├── cudy/
 │   ├── cudy_qrpass.py        # Cudy HTTP API automation
-│   ├── temp.html             # Reference request snippet
 │   └── .env                  # Credentials (CUDYIP, CUDYPASS)
 └── README.md
 ```
@@ -147,7 +146,6 @@ MIT
 │   └── .env                  # Учётные данные (MIKROTIK_IP, MIKROTIK_USER, MIKROTIK_PASSWORD)
 ├── cudy/
 │   ├── cudy_qrpass.py        # Автоматизация Cudy через HTTP API
-│   ├── temp.html             # Пример запроса для отладки
 │   └── .env                  # Учётные данные (CUDYIP, CUDYPASS)
 └── README.md
 ```
